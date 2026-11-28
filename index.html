@@ -3,799 +3,530 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="earnerbaymalay — Local-First AI Engineer. Cert III IT · Hardware Repair · Perth, WA">
-  <meta name="theme-color" content="#000000">
+  <meta name="description" content="earnerbaymalay — Local-First AI Engineer. IT repair tech turned indie dev. Rust and Python tooling backed by models that run on-device. Perth, WA.">
+  <meta name="theme-color" content="#0a0a0a">
   <title>earnerbaymalay — Local-First AI Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --void: #000000;
-      --void-elevated: #0a0a0a;
-      --void-card: #111111;
-      --void-border: #1a1a1a;
-      --fg: #fafafa;
-      --fg-muted: #a3a3a3;
-      --fg-subtle: #525252;
-      --accent: #d4a843;
-      --accent-glow: rgba(212, 168, 67, 0.15);
-      --accent-strong: #e8c56d;
-      --radius: 0;
-      --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-      --font-sans: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "Geist Mono", "JetBrains Mono", monospace;
+      --bg: #0a0a0a; --bg-2: #101110; --card: #0e0f0d; --line: #1c1e1a; --line-2: #2a2d25;
+      --fg: #f5f5f0; --muted: #8d8f86; --subtle: #5a5d54;
+      --lime: #c6f135; --lime-2: #e3ff8a; --lime-dim: rgba(198,241,53,.12); --lime-line: rgba(198,241,53,.35);
+      --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    
-    @media (prefers-color-scheme: light) {
-      :root {
-        --void: #ffffff;
-        --void-elevated: #f5f5f5;
-        --void-card: #ffffff;
-        --void-border: #e5e5e5;
-        --fg: #171717;
-        --fg-muted: #525252;
-        --fg-subtle: #a3a3a3;
-        --accent: #b8860b;
-        --accent-glow: rgba(184, 134, 11, 0.15);
-        --accent-strong: #daa520;
-      }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.6;
+           -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--mono); }
+    .lime { color: var(--lime); }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .skip { position: absolute; left: 16px; top: -60px; background: var(--lime); color: #0a0a0a; padding: 10px 16px; font-weight: 600; z-index: 200; }
+    .skip:focus { top: 12px; }
+
+    /* ---------- nav ---------- */
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(10,10,10,.82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 14px; font-weight: 500; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 8px; background: var(--lime); color: #0a0a0a; display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+    .cursor-u { color: var(--lime); animation: blink 1.1s steps(1) infinite; }
+    .nav-links { display: flex; gap: 34px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-r { display: flex; align-items: center; gap: 18px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 8px var(--lime); margin-right: 8px; vertical-align: middle; }
+    .gh-btn { border: 1px solid var(--lime-line); color: var(--lime); padding: 9px 16px; border-radius: 8px; display: inline-flex; align-items: center; gap: 9px; transition: background .2s; }
+    .gh-btn:hover { background: var(--lime-dim); }
+    .gh-btn svg { width: 15px; height: 15px; fill: currentColor; }
+    #clock b { color: var(--fg); font-weight: 400; }
+
+    /* ---------- hero ---------- */
+    .hero { position: relative; padding: 76px 0 56px; }
+    .hero::before { content: ""; position: absolute; right: -10%; top: -80px; width: 760px; height: 760px; pointer-events: none;
+                    background: radial-gradient(closest-side, rgba(198,241,53,.07), transparent 70%); }
+    .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: start; }
+    .pill { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--lime); border: 1px solid var(--lime-line); background: rgba(198,241,53,.05); border-radius: 999px; padding: 6px 14px; }
+    .banner { margin: 26px 0 10px; font-family: var(--mono); font-size: clamp(8px, 1.45vw, 15px); line-height: 1.02; white-space: pre; letter-spacing: 0;
+              background: linear-gradient(95deg, #98c21f 0%, var(--lime) 35%, var(--lime-2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+              filter: drop-shadow(0 0 14px rgba(198,241,53,.25)); }
+    .prompt { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .prompt b { color: var(--lime); font-weight: 400; }
+    h1 { font-size: clamp(40px, 6vw, 76px); line-height: 1.04; letter-spacing: -.04em; font-weight: 700; margin: 46px 0 18px; }
+    h1 i { color: var(--lime); font-style: normal; }
+    .typing { font-family: var(--mono); font-size: 19px; margin-bottom: 26px; min-height: 30px; }
+    .typing .t { color: var(--lime); }
+    .caret { display: inline-block; width: 10px; height: 19px; background: var(--lime); vertical-align: -3px; margin-left: 4px; animation: blink 1.1s steps(1) infinite; }
+    .lede { color: var(--muted); font-size: 17px; max-width: 540px; margin-bottom: 34px; }
+    .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border-radius: 8px; font-weight: 500; font-size: 15px; border: 1px solid var(--line-2); transition: transform .15s, background .2s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: var(--lime); color: #0a0a0a; border-color: var(--lime); font-weight: 600; }
+    .btn.primary:hover { background: var(--lime-2); }
+    .btn.ghost:hover { border-color: var(--lime-line); }
+
+    /* terminal */
+    .term { border: 1px solid var(--line-2); border-radius: 14px; background: linear-gradient(180deg, #0d0e0c, #0a0b09); box-shadow: 0 30px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(198,241,53,.03); overflow: hidden; }
+    .term-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .tl { width: 12px; height: 12px; border-radius: 50%; }
+    .tl.r { background: #ff5f57; } .tl.y { background: #febc2e; } .tl.g { background: #28c840; }
+    .term-bar .title { margin-left: 10px; }
+    .tag { margin-left: auto; color: var(--lime); background: var(--lime-dim); padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+    .term-body { container-type: inline-size; position: relative; height: 400px; overflow-y: auto; padding: 18px 20px 8px; font-family: var(--mono); font-size: 13px; line-height: 1.65; color: #cfd1c8; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+                 background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px); }
+    .term-body .ok { color: var(--lime); }
+    .term-body .dim { color: var(--subtle); }
+    .term-body .cmd { color: var(--fg); }
+    .term-body pre { font: inherit; white-space: pre-wrap; margin: 0 0 8px; }
+    .term-body .art { font-size: calc((100cqw - 40px) / 79.5); line-height: 1.04; white-space: pre; color: var(--lime); letter-spacing: 0; margin: 6px 0 10px; opacity: .92; }
+    .term-in { display: flex; align-items: center; gap: 10px; padding: 10px 20px 14px; font-family: var(--mono); font-size: 13px; border-top: 1px solid var(--line); background: rgba(0,0,0,.25); }
+    .term-in span { color: var(--lime); }
+    .term-in input { flex: 1; background: none; border: 0; outline: 0; color: var(--fg); font: inherit; min-width: 0; }
+    .term-in input::placeholder { color: var(--subtle); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--line); }
+    .chip { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line-2); background: #0b0c0a; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all .15s; }
+    .chip:hover { color: var(--lime); border-color: var(--lime-line); }
+
+    /* stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin-top: 64px; overflow: hidden; }
+    .stat { padding: 26px 28px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat small { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--subtle); margin-bottom: 12px; }
+    .stat strong { font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+    .stat strong.lime { color: var(--lime); }
+    .stat em { display: block; margin-top: 10px; font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--subtle); }
+
+    /* sections */
+    section.block { padding: 96px 0 0; border-top: 0; }
+    .sec-line { border-top: 1px solid var(--line); margin-top: 96px; }
+    .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--lime); margin-bottom: 14px; }
+    h2 { font-size: clamp(30px, 4.4vw, 52px); letter-spacing: -.035em; line-height: 1.08; font-weight: 700; margin-bottom: 36px; }
+
+    /* featured */
+    .feat { border: 1px solid var(--lime-line); border-radius: 18px; padding: 52px 56px; background: radial-gradient(120% 140% at 0% 0%, rgba(198,241,53,.08), transparent 55%), var(--card); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .badges { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; }
+    .badge-f { background: var(--lime); color: #0a0a0a; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .feat h3 { font-size: 34px; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 4px; }
+    .feat h3 small { display: block; font-family: var(--mono); font-size: 16px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+    .feat p { color: var(--muted); font-size: 16.5px; margin: 20px 0 24px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .tags span { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line-2); padding: 6px 12px; border-radius: 5px; background: #0b0c0a; }
+    .link { font-family: var(--mono); font-size: 14px; color: var(--lime); }
+    .link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .route { border: 1px solid var(--line-2); border-radius: 12px; background: #090a08; padding: 24px; font-family: var(--mono); font-size: 12px; }
+    .route-h { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: 26px; }
+    .route-h b { color: var(--lime); font-weight: 400; }
+    .route-map { display: grid; grid-template-columns: auto 1fr auto 28px auto; align-items: center; margin-bottom: 26px; }
+    .node { border: 1px solid var(--line-2); padding: 9px 13px; border-radius: 5px; background: #0d0e0c; white-space: nowrap; }
+    .node.r { border-color: var(--lime-line); background: var(--lime-dim); color: var(--lime); }
+    .wire { height: 1px; background: var(--line-2); position: relative; margin: 0 6px; }
+    .wire::after { content: ""; position: absolute; top: -2px; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 8px var(--lime); animation: flow 2.4s linear infinite; }
+    @keyframes flow { to { left: calc(100% - 5px); } }
+    .fan { position: relative; height: 100%; align-self: stretch; }
+    .models-col { display: flex; flex-direction: column; gap: 6px; }
+    .models-col .node { padding: 6px 11px; font-size: 11.5px; }
+    .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mini div { border: 1px solid var(--line-2); border-radius: 6px; padding: 10px; text-align: center; background: #0d0e0c; }
+    .mini small { display: block; font-size: 10px; letter-spacing: .14em; color: var(--subtle); text-transform: uppercase; margin-bottom: 4px; }
+
+    /* projects */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .repo { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 22px; background: var(--card); transition: border-color .2s, transform .2s; min-height: 132px; }
+    .repo:hover { border-color: var(--lime-line); transform: translateY(-2px); }
+    .repo h4 { font-family: var(--mono); font-size: 14.5px; font-weight: 500; display: flex; justify-content: space-between; gap: 8px; }
+    .repo h4 span { color: var(--subtle); transition: color .2s; }
+    .repo:hover h4 span { color: var(--lime); }
+    .repo p { color: var(--muted); font-size: 13.5px; flex: 1; }
+    .repo .meta { font-family: var(--mono); font-size: 11.5px; color: var(--subtle); display: flex; gap: 14px; }
+    .repo .meta i { font-style: normal; color: var(--lime); }
+    .note { margin-top: 18px; font-family: var(--mono); font-size: 12px; color: var(--subtle); }
+
+    /* table */
+    .table { width: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; border-collapse: separate; border-spacing: 0; background: var(--card); font-family: var(--mono); font-size: 13px; }
+    .table th { text-align: left; font-weight: 400; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--subtle); padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .table td { padding: 15px 20px; border-bottom: 1px solid var(--line); color: #cfd1c8; }
+    .table tr:last-child td { border-bottom: 0; }
+    .table td:first-child { color: var(--fg); }
+    .st { color: var(--lime); } .st.plan { color: var(--muted); }
+    .scroll-x { overflow-x: auto; }
+
+    /* stack */
+    .stack { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stack span { font-family: var(--mono); font-size: 13px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--card); }
+    .stack span.hot { border-color: var(--lime-line); color: var(--lime); }
+    .stack-h { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--subtle); margin: 28px 0 12px; }
+    .stack-h:first-child { margin-top: 0; }
+
+    /* about */
+    .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: start; }
+    .about p { color: var(--muted); font-size: 17px; margin-bottom: 20px; max-width: 560px; }
+    .about p b { color: var(--fg); font-weight: 500; }
+    .facts { list-style: none; margin-top: 28px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+    .facts li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .facts li b { color: var(--fg); font-weight: 400; text-align: right; }
+    .portrait { container-type: inline-size; border: 1px solid var(--line-2); border-radius: 14px; background: #080908; overflow: hidden; }
+    .portrait-bar { display: flex; gap: 8px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .portrait pre { padding: 18px; font-family: var(--mono); font-size: calc((100cqw - 36px) / 79.5); line-height: 1.04; letter-spacing: 0; white-space: pre; overflow: hidden; color: transparent; background: linear-gradient(180deg, var(--lime-2) 0%, var(--lime) 45%, #7ea01c 100%); -webkit-background-clip: text; background-clip: text; text-shadow: none; }
+
+    /* marquee */
+    .marquee { margin-top: 96px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 20px 0; font-family: var(--mono); font-size: 14px; color: var(--muted); white-space: nowrap; }
+    .marquee-track { display: inline-flex; gap: 34px; animation: marq 40s linear infinite; padding-left: 34px; }
+    .marquee-track span.s { color: var(--lime); }
+    @keyframes marq { to { transform: translateX(-50%); } }
+
+    /* contact */
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 110px 0 120px; }
+    .contact h2 { font-size: clamp(40px, 6vw, 72px); margin: 0; line-height: 1.02; }
+    .contact h2 i { color: var(--lime); font-style: normal; }
+    .rows { display: flex; flex-direction: column; gap: 12px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 14px; border: 1px solid var(--line-2); border-radius: 10px; padding: 18px 22px; font-family: var(--mono); font-size: 14px; background: var(--card); transition: border-color .2s; }
+    .row:hover, .row.hl { border-color: var(--lime-line); }
+    .row.hl { background: var(--lime-dim); }
+    .row span:last-child { color: var(--muted); }
+    .row .ic { width: 15px; height: 15px; margin-right: 12px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 34px; font-family: var(--mono); font-size: 12px; color: var(--subtle); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid, .feat, .about, .contact { grid-template-columns: 1fr; }
+      .feat { padding: 32px 26px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .grid { grid-template-columns: repeat(2, 1fr); }
     }
-
-    html { scroll-behavior: smooth; }
-    
-    body {
-      font-family: var(--font-sans);
-      background: var(--void);
-      color: var(--fg);
-      line-height: 1.6;
-      min-height: 100vh;
-      font-size: 14px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav-r #clock { display: none; }
+      .hero { padding-top: 48px; }
+      .banner { font-size: 2.1vw; }
     }
-
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    
-    /* Skip link for accessibility */
-    .skip-link {
-      position: absolute; top: -100%; left: 24px;
-      background: var(--accent); color: var(--void);
-      padding: 12px 24px; font-weight: 600; z-index: 1000;
-      text-decoration: none; border-radius: 0;
-    }
-    .skip-link:focus { top: 24px; }
-
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(0, 0, 0, 0.95);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--void-border);
-      padding: 16px 0;
-    }
-    @media (prefers-color-scheme: light) {
-      header { background: rgba(255, 255, 255, 0.95); }
-    }
-
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    
-    .logo {
-      font-family: var(--font-sans);
-      font-weight: 800;
-      font-size: 22px;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      text-decoration: none;
-    }
-
-    nav { display: flex; gap: 4px; }
-    nav a {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--fg-muted);
-      text-decoration: none;
-      padding: 8px 14px;
-      border: 1px solid transparent;
-      transition: all var(--transition);
-    }
-    nav a:hover, nav a:focus {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-glow);
-      outline: none;
-    }
-    nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    /* Hero */
-    .hero { padding: 80px 0 60px; border-bottom: 1px solid var(--void-border); }
-    .hero-grid { display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: start; }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 32px; } }
-
-    .hero-text h1 {
-      font-family: var(--font-sans);
-      font-weight: 800;
-      font-size: clamp(36px, 5vw, 56px);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .hero-text .subtitle {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--fg-muted);
-      margin-bottom: 24px;
-      max-width: 480px;
-    }
-    .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
-    .hero-links a {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--fg-muted);
-      text-decoration: none;
-      padding: 8px 16px;
-      border: 1px solid var(--void-border);
-      background: var(--void-card);
-      transition: all var(--transition);
-    }
-    .hero-links a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
-
-    /* ASCII Portrait */
-    .portrait {
-      font-family: var(--font-mono);
-      font-size: 9px;
-      line-height: 1.25;
-      color: var(--accent);
-      background: var(--void-elevated);
-      border: 1px solid var(--void-border);
-      padding: 20px;
-      overflow-x: auto;
-      white-space: pre;
-      user-select: none;
-      position: relative;
-    }
-    .portrait::before {
-      content: "earnerbaymalay";
-      position: absolute; top: 6px; right: 12px;
-      font-size: 8px; color: var(--fg-subtle); opacity: 0.5;
-      letter-spacing: 0.05em;
-    }
-
-    /* Stats Bar */
-    .stats-bar { display: flex; flex-wrap: wrap; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--void-border); }
-    .stat { display: flex; flex-direction: column; gap: 4px; }
-    .stat-value { font-family: var(--font-sans); font-weight: 700; font-size: 28px; color: var(--fg); }
-    .stat-label { font-family: var(--font-mono); font-size: 11px; color: var(--fg-subtle); text-transform: uppercase; letter-spacing: 0.05em; }
-
-    /* Section */
-    section { padding: 60px 0; border-bottom: 1px solid var(--void-border); }
-    .section-header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
-    .section-title {
-      font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: 24px;
-      letter-spacing: -0.02em;
-    }
-    .section-subtitle { font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); }
-
-    /* Grid */
-    .grid { display: grid; gap: 16px; }
-    .grid-4 { grid-template-columns: repeat(4, 1fr); }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    @media (max-width: 900px) { .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
-
-    /* Card */
-    .card {
-      background: var(--void-card);
-      border: 1px solid var(--void-border);
-      padding: 24px;
-      transition: all var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-    .card::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(212,168,67,0.3), transparent);
-      opacity: 0; transition: opacity var(--transition);
-    }
-    .card:hover { border-color: rgba(212,168,67,0.3); transform: translateY(-2px); box-shadow: 0 0 40px rgba(212,168,67,0.08); }
-    .card:hover::before { opacity: 1; }
-
-    /* Badges */
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
-    .badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 500;
-      padding: 4px 10px;
-      border: 1px solid var(--void-border);
-      color: var(--fg-muted);
-      background: var(--void-card);
-      text-decoration: none;
-      transition: all var(--transition);
-    }
-    .badge:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
-    .badge.primary { border-color: var(--accent); color: var(--void); background: var(--accent); }
-    .badge.primary:hover { background: var(--accent-strong); }
-    .badge.status { text-transform: uppercase; letter-spacing: 0.03em; }
-    .badge.status.active { border-color: #22c55e; color: #22c55e; background: rgba(34,197,94,0.1); }
-    .badge.status.planned { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
-    .badge.status.maintenance { border-color: #f59e0b; color: #f59e0b; background: rgba(245,158,11,0.1); }
-    .badge.status.abandoned { border-color: #dc2626; color: #dc2626; background: rgba(220,38,38,0.1); }
-
-    /* Project Table */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12px; }
-    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--void-border); }
-    th { font-family: var(--font-sans); font-weight: 600; font-size: 11px; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.05em; background: var(--void-elevated); }
-    tr:hover td { background: var(--void-elevated); }
-    td:first-child { font-weight: 500; color: var(--fg); }
-    .project-link { color: var(--accent); text-decoration: none; font-weight: 500; }
-    .project-link:hover { text-decoration: underline; }
-
-    /* Models Table */
-    .model-row td { font-family: var(--font-mono); font-size: 11px; }
-    .model-name { font-weight: 500; color: var(--fg); }
-    .quant-badge {
-      font-size: 9px; padding: 2px 6px; border-radius: 0;
-      background: var(--void-elevated); border: 1px solid var(--void-border);
-      color: var(--fg-muted);
-    }
-
-    /* Hardware Cards */
-    .hw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .hw-card { background: var(--void-card); border: 1px solid var(--void-border); padding: 20px; }
-    .hw-name { font-family: var(--font-sans); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
-    .hw-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .hw-spec { font-family: var(--font-mono); font-size: 11px; padding: 4px 8px; background: var(--void-elevated); border: 1px solid var(--void-border); color: var(--fg-muted); }
-
-    /* Widgets */
-    .widgets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .widget { background: var(--void-card); border: 1px solid var(--void-border); padding: 20px; }
-    .widget-title { font-family: var(--font-sans); font-weight: 600; font-size: 14px; margin-bottom: 12px; }
-    .widget img { max-width: 100%; height: auto; border: 1px solid var(--void-border); }
-
-    /* Footer */
-    footer { padding: 40px 0; text-align: center; color: var(--fg-subtle); font-family: var(--font-mono); font-size: 12px; }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-
-    /* Utility */
-    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to main content</a>
-  
-  <header role="banner">
-    <div class="container header-inner">
-      <a href="#" class="logo" aria-label="earnerbaymalay — Home">earnerbaymalay</a>
-      <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="#models">Models</a>
-        <a href="#hardware">Hardware</a>
-        <a href="#about">About</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="earnerbaymalay home"><span class="brand-mark">e</span><span>earnerbaymalay<span class="cursor-u">_</span></span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#projects">Projects</a><a href="#models">Models</a><a href="#stack">Stack</a><a href="#about">About</a>
       </nav>
+      <div class="nav-r">
+        <span id="clock"><span class="dot"></span>Perth <b>--:--:--</b> AWST</span>
+        <a class="gh-btn" href="https://github.com/earnerbaymalay" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          @earnerbaymalay</a>
+      </div>
     </div>
   </header>
 
-  <main id="main" role="main">
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-text">
-            <h1 id="hero-title">Local-First AI Engineer</h1>
-            <p class="subtitle">Building offline-capable AI tooling. Cert III IT · Hardware Repair · Perth, WA</p>
-            <div class="hero-links">
-              <a href="https://github.com/earnerbaymalay" target="_blank" rel="noopener">GitHub</a>
-              <a href="https://instagram.com/v.erswun" target="_blank" rel="noopener">Instagram</a>
-              <a href="mailto:earnerbaymalay@proton.me">Email</a>
-              <a href="https://earnerbaymalay.github.io/" target="_blank" rel="noopener">Blog</a>
+  <main id="main">
+    <!-- hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill"><span class="dot"></span>Offline · Zero telemetry · Perth, WA</span>
+          <pre class="banner" aria-label="EARN" role="img">███████╗ █████╗ ██████╗ ███╗   ██╗
+██╔════╝██╔══██╗██╔══██╗████╗  ██║
+█████╗  ███████║██████╔╝██╔██╗ ██║
+██╔══╝  ██╔══██║██╔══██╗██║╚██╗██║
+███████╗██║  ██║██║  ██║██║ ╚████║
+╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝</pre>
+          <div class="prompt"><b>earn@palexus</b>:~$ whoami</div>
+          <h1>Local-First AI Engineer<i>.</i></h1>
+          <div class="typing" aria-live="off">Building <span class="t" id="typed">offline</span><span class="caret"></span></div>
+          <p class="lede">IT repair tech turned indie dev. Rust and Python tooling backed by models that run on-device — no cloud, no telemetry, no compromise.</p>
+          <div class="ctas">
+            <a class="btn primary" href="#projects">View projects <span aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="term" id="term">
+          <div class="term-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="title">earn@palexus — zsh</span><span class="tag">interactive</span></div>
+          <div class="term-body" id="out" role="log" aria-live="polite"></div>
+          <form class="term-in" id="tform" autocomplete="off"><span>❯</span><input id="tin" type="text" placeholder="type 'help' and hit enter" aria-label="Terminal command" spellcheck="false" autocapitalize="off"></form>
+          <div class="chips" id="chips"><button class="chip" data-c="whoami">whoami</button><button class="chip" data-c="projects">projects</button><button class="chip" data-c="ollama ps">ollama ps</button><button class="chip" data-c="stack">stack</button><button class="chip" data-c="contact">contact</button></div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="stats" role="list">
+          <div class="stat" role="listitem"><small>Public repos</small><strong id="s-repos">19</strong><em id="s-repos-n">active + archived</em></div>
+          <div class="stat" role="listitem"><small>Models on-device</small><strong>4<span class="lime">+</span></strong><em>2 more planned for desktop</em></div>
+          <div class="stat" role="listitem"><small>Languages in stack</small><strong>5</strong><em>Rust · TS · Python · PS · Bash</em></div>
+          <div class="stat" role="listitem"><small>Cloud dependencies</small><strong class="lime">0</strong><em>by design</em></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- featured -->
+    <section class="block" id="featured">
+      <div class="wrap">
+        <div class="feat">
+          <div>
+            <div class="badges"><span class="badge-f">FEATURED</span><span class="lime"><span class="dot"></span>ACTIVE</span></div>
+            <h3>PalexusOS<small>(The AI-Native Linux Workstation)</small></h3>
+            <p>One brain, all models, zero cloud friction. An Arch-based workstation on the CachyOS BORE kernel that runs AI models directly on your own hardware, paired with palexus-brain, a local gateway that wires 15 AI coding tools to one canonical config. Minimal telemetry by design.</p>
+            <div class="tags"><span>Arch Linux</span><span>CachyOS BORE</span><span>Ollama</span><span>palexus-brain</span></div>
+            <a class="link" href="https://github.com/earnerbaymalay/palexusOS" target="_blank" rel="noopener">view repository →</a>
+          </div>
+          <div class="route" aria-label="Model fleet routing diagram">
+            <div class="route-h"><span>// local gateway → ollama</span><b>4 local models</b></div>
+            <div class="route-map">
+              <span class="node">127.0.0.1:8088</span><span class="wire"></span><span class="node r">palexus-brain</span>
+              <span class="fan" aria-hidden="true"><svg viewBox="0 0 28 100" preserveAspectRatio="none" width="28" height="100%" style="min-height:112px"><path d="M0 50 C14 50 14 14 28 14 M0 50 C14 50 14 38 28 38 M0 50 C14 50 14 62 28 62 M0 50 C14 50 14 86 28 86" fill="none" stroke="#2a2d25" stroke-width="1"/></svg></span>
+              <div class="models-col"><span class="node">qwen2.5-coder:1.5b</span><span class="node">qwen2.5:3b</span><span class="node">llama3.2-3b</span><span class="node">dolphin-phi</span></div>
             </div>
-            <div class="stats-bar" role="list" aria-label="GitHub statistics">
-              <div class="stat" role="listitem">
-                <span class="stat-value" id="stat-repos">—</span>
-                <span class="stat-label">Repos</span>
-              </div>
-              <div class="stat" role="listitem">
-                <span class="stat-value" id="stat-stars">—</span>
-                <span class="stat-label">Stars</span>
-              </div>
-              <div class="stat" role="listitem">
-                <span class="stat-value" id="stat-followers">—</span>
-                <span class="stat-label">Followers</span>
-              </div>
-              <div class="stat" role="listitem">
-                <span class="stat-value" id="stat-commits">—</span>
-                <span class="stat-label">Commits (1yr)</span>
-              </div>
-            </div>
-          </div>
-          <aside class="portrait" aria-label="ASCII portrait of earnerbaymalay">
-▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
-█▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀█
-█  ▄▄▄▄▄  ▄▄▄▄▄  ▄▄▄▄▄  ▄▄▄▄▄  ▄▄▄  █
-█  █   █  █   █  █   █  █   █  █ █  █
-█  █▄▄▄█  █▄▄▄█  █▄▄▄█  █▄▄▄█  █ █  █
-█  █   █  █   █  █   █  █   █  █ █  █
-█  █   █  █   █  █   █  █   █  █ █  █
-█▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█
-█                                      █
-█  LOCAL-FIRST AI ENGINEER             █
-█  Cert III IT · Hardware Repair       █
-█  Perth, Western Australia            █
-█  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓█
-█▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Flagship Project -->
-    <section id="flagship" aria-labelledby="flagship-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="flagship-title" class="section-title">FLAGSHIP</h2>
-          <span class="section-subtitle">Primary focus — production-grade local AI</span>
-        </header>
-        <article class="card" style="max-width: 800px;">
-          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
-            <span class="badge primary">SYNAPSE</span>
-            <span class="badge status active">ACTIVE</span>
-            <span class="badge">Rust</span>
-            <span class="badge">Tauri 2</span>
-            <span class="badge">Ollama</span>
-            <span class="badge">TypeScript</span>
-          </div>
-          <h3 style="font-family: var(--font-sans); font-weight: 700; font-size: 22px; margin-bottom: 12px;">Synapse (llm-neuro-surgeon)</h3>
-          <p style="color: var(--fg-muted); line-height: 1.7; margin-bottom: 16px;">
-            Local-first LLM inference orchestration engine. Manages model fleet across devices, 
-            handles quantization pipelines, provides unified API for inference with hardware-aware 
-            routing. Built for the <strong>PromptPack Marketplace</strong> eval runner and the 
-            <strong>Local-First Code Intelligence Suite</strong>.
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <a href="https://github.com/earnerbaymalay/llm-neuro-surgeon" target="_blank" rel="noopener" class="project-link">View Repository →</a>
-            <a href="https://github.com/earnerbaymalay/promptpack-marketplace" target="_blank" rel="noopener" class="project-link">PromptPack Marketplace →</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="projects-title" class="section-title">PROJECTS</h2>
-          <span class="section-subtitle">10-project execution plan — local-first, zero cloud dependencies</span>
-        </header>
-
-        <h3 style="font-family: var(--font-sans); font-weight: 600; font-size: 16px; margin-bottom: 16px; color: var(--fg-muted);">ACTIVE / IN PROGRESS</h3>
-        <div class="table-wrap">
-          <table aria-label="Active projects">
-            <thead>
-              <tr>
-                <th>Project</th>
-                <th>Description</th>
-                <th>Stack</th>
-                <th>Status</th>
-                <th>Repo</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>PromptPack Marketplace</strong></td>
-                <td>Local-first prompt marketplace with Ed25519-signed packs, Ollama eval runner, Tauri UI</td>
-                <td>Rust, Tauri 2, TypeScript, Ollama</td>
-                <td><span class="badge status active">In Progress</span></td>
-                <td><a href="https://github.com/earnerbaymalay/promptpack-marketplace" class="project-link" target="_blank" rel="noopener">promptpack-marketplace</a></td>
-              </tr>
-              <tr>
-                <td><strong>Local-First Code Intelligence Suite</strong></td>
-                <td>Merged: SpecGen + DepRadar + Knowledge→SRS + ChangelogAI — multi-pass LLM analysis, dependency risk radar, terminal replay</td>
-                <td>Rust, Tauri, Ollama, SQLite, GitHub Actions</td>
-                <td><span class="badge status planned">Planned</span></td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <td><strong>IT Tech's Offline Diagnostic Suite (HWCert)</strong></td>
-                <td>Hardware inventory, stress testing, LLM bench, firmware check, cert generation — CLI, ISO, Termux, Tauri</td>
-                <td>Rust, Tauri, Termux, ISO</td>
-                <td><span class="badge status planned">Planned</span></td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <td><strong>Local-First AI Pentesting Agent</strong></td>
-                <td>Network scan, API fuzzer, CVE exploit, lateral movement sim, MITRE ATT&CK reports</td>
-                <td>Rust, Tauri, OSV, llama.cpp</td>
-                <td><span class="badge status planned">Planned</span></td>
-                <td>—</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 style="font-family: var(--font-sans); font-weight: 600; font-size: 16px; margin: 32px 0 16px; color: var(--fg-muted);">PLANNED (Phase 3–5)</h3>
-        <div class="table-wrap">
-          <table aria-label="Planned projects">
-            <thead>
-              <tr>
-                <th>Project</th>
-                <th>Description</th>
-                <th>Stack</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Prompt Registry & A/B Lab</strong></td>
-                <td>SQLite prompt versioning, automated A/B testing against model fleet, promotion pipeline</td>
-                <td>Rust, SQLite, Ollama</td>
-                <td><span class="badge status planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td><strong>Anki/FSRS Exporter</strong></td>
-                <td>Obsidian vault watcher, LLM Q&A extraction, FSRS algorithm, mobile sync</td>
-                <td>Rust, Tauri, Termux, Syncthing</td>
-                <td><span class="badge status planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td><strong>Release Notes Composer</strong></td>
-                <td>Post-merge Git hook, LLM changelog generation, multi-audience templates</td>
-                <td>Rust, Git hooks, GitHub Actions</td>
-                <td><span class="badge status planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td><strong>Terminal Session Replay</strong></td>
-                <td>PTY capture, SQLite + vector embeddings, natural language query, timeline UI</td>
-                <td>Rust, Tauri, Ollama embeddings</td>
-                <td><span class="badge status planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td><strong>MLOps Dashboard</strong></td>
-                <td>Model versioning, edge promotion (Ollama→Termux/ARM), Git audit trail</td>
-                <td>Rust, Tauri, Ollama Registry</td>
-                <td><span class="badge status planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td><strong>Hardware Telemetry Bridge</strong></td>
-                <td>CPU/GPU/thermal/RF daemon → local RAG → LLM context injection</td>
-                <td>Rust, Tauri, palexusOS hooks</td>
-                <td><span class="badge status planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td><strong>CAPTCHA/PoH Generator</strong></td>
-                <td>Synthetic datasets (image/audio/gesture/behavioral), local LLM judge</td>
-                <td>Rust, Tauri, Ollama</td>
-                <td><span class="badge status planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td><strong>Code Review Agent</strong></td>
-                <td>1.5B–3B fine-tuned model, Git hook / self-hosted action, reviews against your patterns</td>
-                <td>Rust, palexus-brain, fine-tuning</td>
-                <td><span class="badge status planned">Planned</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 style="font-family: var(--font-sans); font-weight: 600; font-size: 16px; margin: 32px 0 16px; color: var(--fg-muted);">ABANDONED</h3>
-        <div class="badges" style="margin-bottom: 16px;">
-          <span class="badge status abandoned">aether</span>
-          <span class="badge status abandoned">aether-droid</span>
-          <span class="badge status abandoned">aether-tauri</span>
-          <span class="badge status abandoned">sideload</span>
-          <span class="badge status abandoned">CYBERSEC-AI-TAFE-PROJECTS</span>
-        </div>
-        <p style="color: var(--fg-muted); font-size: 13px; max-width: 700px;">
-          These repositories were made private and archived. No RF/Flipper work possible — 
-          hardware limited to Surface Pro 9 (desktop build in progress).
-        </p>
-      </div>
-    </section>
-
-    <!-- Models -->
-    <section id="models" aria-labelledby="models-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="models-title" class="section-title">MODEL FLEET</h2>
-          <span class="section-subtitle">Local models managed via Ollama — quantized for consumer hardware</span>
-        </header>
-        <div class="table-wrap">
-          <table aria-label="Model fleet with quantization">
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th>Base</th>
-                <th>Quantization</th>
-                <th>Size</th>
-                <th>Use Case</th>
-                <th>Device</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="model-row">
-                <td class="model-name">qwen2.5-coder:1.5b</td>
-                <td>Qwen2.5-Coder</td>
-                <td><span class="quant-badge">Q4_K_M</span></td>
-                <td>1.1 GB</td>
-                <td>Code generation, eval judge</td>
-                <td>Surface Pro 9</td>
-              </tr>
-              <tr class="model-row">
-                <td class="model-name">qwen2.5:3b</td>
-                <td>Qwen2.5</td>
-                <td><span class="quant-badge">Q4_K_M</span></td>
-                <td>2.0 GB</td>
-                <td>General reasoning, prompt eval</td>
-                <td>Surface Pro 9</td>
-              </tr>
-              <tr class="model-row">
-                <td class="model-name">llama3.2-3b</td>
-                <td>Llama 3.2</td>
-                <td><span class="quant-badge">Q4_K_M</span></td>
-                <td>2.0 GB</td>
-                <td>Instruction following, analysis</td>
-                <td>Surface Pro 9</td>
-              </tr>
-              <tr class="model-row">
-                <td class="model-name">dolphin-phi</td>
-                <td>Phi-3.5</td>
-                <td><span class="quant-badge">Q4_K_M</span></td>
-                <td>1.8 GB</td>
-                <td>Uncensored, security research</td>
-                <td>Surface Pro 9</td>
-              </tr>
-              <tr class="model-row">
-                <td class="model-name">qwen2.5-coder:7b</td>
-                <td>Qwen2.5-Coder</td>
-                <td><span class="quant-badge">Q4_K_M</span></td>
-                <td>4.4 GB</td>
-                <td>Heavy code tasks, spec generation</td>
-                <td>Desktop (planned)</td>
-              </tr>
-              <tr class="model-row">
-                <td class="model-name">llama3.1-8b</td>
-                <td>Llama 3.1</td>
-                <td><span class="quant-badge">Q4_K_M</span></td>
-                <td>4.7 GB</td>
-                <td>Long context, RAG, pentest reports</td>
-                <td>Desktop (planned)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p style="color: var(--fg-muted); font-size: 13px; margin-top: 16px; max-width: 700px;">
-          All models run locally via Ollama. Quantization: Q4_K_M (4-bit K-quant medium) balances 
-          quality/speed. Desktop build will enable 7B–8B models and parallel inference.
-        </p>
-      </div>
-    </section>
-
-    <!-- Hardware -->
-    <section id="hardware" aria-labelledby="hardware-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="hardware-title" class="section-title">HARDWARE FLEET</h2>
-          <span class="section-subtitle">Current + planned devices for local AI workloads</span>
-        </header>
-        <div class="hw-grid">
-          <article class="hw-card">
-            <div class="hw-name">Surface Pro 9 (Primary)</div>
-            <div style="color: var(--fg-muted); font-size: 13px; margin-bottom: 8px;">Daily driver · Development · Inference</div>
-            <div class="hw-specs">
-              <span class="hw-spec">Intel i7-1265U (12C/16T)</span>
-              <span class="hw-spec">32 GB LPDDR5</span>
-              <span class="hw-spec">1 TB NVMe</span>
-              <span class="hw-spec">Iris Xe (96 EU)</span>
-              <span class="hw-spec">Windows 11 + WSL2</span>
-            </div>
-          </article>
-          <article class="hw-card">
-            <div class="hw-name">Custom Desktop (In Progress)</div>
-            <div style="color: var(--fg-muted); font-size: 13px; margin-bottom: 8px;">Training · Heavy inference · Multi-model</div>
-            <div class="hw-specs">
-              <span class="hw-spec">AMD Ryzen 9 7950X (16C/32T)</span>
-              <span class="hw-spec">128 GB DDR5-6000</span>
-              <span class="hw-spec">4 TB NVMe + 8 TB HDD</span>
-              <span class="hw-spec">RTX 4090 (24 GB)</span>
-              <span class="hw-spec">Linux (Arch/NixOS)</span>
-            </div>
-          </article>
-          <article class="hw-card">
-            <div class="hw-name">Android Device (Termux)</div>
-            <div style="color: var(--fg-muted); font-size: 13px; margin-bottom: 8px;">Edge deployment · Mobile testing</div>
-            <div class="hw-specs">
-              <span class="hw-spec">Snapdragon 8 Gen 3</span>
-              <span class="hw-spec">16 GB LPDDR5X</span>
-              <span class="hw-spec">Termux + proot-distro</span>
-              <span class="hw-spec">Ollama ARM64</span>
-              <span class="hw-spec">Syncthing sync</span>
-            </div>
-          </article>
-        </div>
-        <p style="color: var(--fg-muted); font-size: 13px; margin-top: 16px; max-width: 700px;">
-          No Flipper Zero, no RF hardware. Surface Pro 9 handles all current workloads via WSL2. 
-          Desktop build targets 7B+ models and parallel eval runs. Termux device for edge promotion testing.
-        </p>
-      </div>
-    </section>
-
-    <!-- Stack Badges -->
-    <section id="stack" aria-labelledby="stack-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="stack-title" class="section-title">TECH STACK</h2>
-          <span class="section-subtitle">Core technologies — 30+ tools across the local-first ecosystem</span>
-        </header>
-        <div class="badges" role="list" aria-label="Technology stack">
-          <!-- Languages -->
-          <span class="badge" role="listitem">Rust</span>
-          <span class="badge" role="listitem">TypeScript</span>
-          <span class="badge" role="listitem">Python</span>
-          <span class="badge" role="listitem">PowerShell</span>
-          <span class="badge" role="listitem">Bash</span>
-          <!-- Frameworks -->
-          <span class="badge" role="listitem">Tauri 2</span>
-          <span class="badge" role="listitem">Vite</span>
-          <span class="badge" role="listitem">React</span>
-          <span class="badge" role="listitem">Next.js</span>
-          <span class="badge" role="listitem">Electron</span>
-          <!-- AI/ML -->
-          <span class="badge" role="listitem">Ollama</span>
-          <span class="badge" role="listitem">llama.cpp</span>
-          <span class="badge" role="listitem">candle</span>
-          <span class="badge" role="listitem">ONNX Runtime</span>
-          <span class="badge" role="listitem">tokenizers</span>
-          <!-- Infrastructure -->
-          <span class="badge" role="listitem">GitHub Actions</span>
-          <span class="badge" role="listitem">Docker</span>
-          <span class="badge" role="listitem">Nix</span>
-          <span class="badge" role="listitem">WSL2</span>
-          <span class="badge" role="listitem">Termux</span>
-          <!-- Databases -->
-          <span class="badge" role="listitem">SQLite</span>
-          <span class="badge" role="listitem">libsql</span>
-          <span class="badge" role="listitem">PostgreSQL</span>
-          <span class="badge" role="listitem">Redis</span>
-          <!-- Tools -->
-          <span class="badge" role="listitem">Git</span>
-          <span class="badge" role="listitem">Obsidian</span>
-          <span class="badge" role="listitem">Neovim</span>
-          <span class="badge" role="listitem">VS Code</span>
-          <span class="badge" role="listitem">GH CLI</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- GitHub Widgets -->
-    <section id="widgets" aria-labelledby="widgets-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="widgets-title" class="section-title">GITHUB METRICS</h2>
-          <span class="section-subtitle">Live stats via github-readme-stats (tokyonight theme, transparent)</span>
-        </header>
-        <div class="widgets-grid">
-          <div class="widget">
-            <div class="widget-title">Overview</div>
-            <img src="https://github-readme-stats.vercel.app/api?username=earnerbaymalay&show_icons=true&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=d4a843&text_color=fafafa&icon_color=d4a843&border_radius=0" alt="GitHub stats" loading="lazy">
-          </div>
-          <div class="widget">
-            <div class="widget-title">Top Languages</div>
-            <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=earnerbaymalay&layout=compact&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=d4a843&text_color=fafafa&border_radius=0" alt="Top languages" loading="lazy">
-          </div>
-          <div class="widget">
-            <div class="widget-title">Streak</div>
-            <img src="https://github-readme-streak-stats.herokuapp.com/?user=earnerbaymalay&theme=tokyonight&hide_border=true&background=00000000&stroke=d4a843&ring=d4a843&fire=d4a843&currStreakLabel=d4a843&sideNums=fafafa&sideLabels=fafafa&dates=fafafa&border_radius=0" alt="GitHub streak" loading="lazy">
-          </div>
-          <div class="widget">
-            <div class="widget-title">Trophies</div>
-            <img src="https://github-profile-trophy.vercel.app/?username=earnerbaymalay&theme=tokyonight&no-frame=true&no-bg=true&margin-w=8&margin-h=8" alt="GitHub trophies" loading="lazy">
-          </div>
-          <div class="widget">
-            <div class="widget-title">Profile Views</div>
-            <img src="https://komarev.com/ghpvc/?username=earnerbaymalay&color=d4a843&style=flat-square&label=Views" alt="Profile views" loading="lazy">
+            <div class="mini"><div><small>Quant</small>Q4_K_M</div><div><small>Footprint</small>1.1–2.0 GB</div><div><small>Cloud</small><span class="lime">none</span></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About -->
-    <section id="about" aria-labelledby="about-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="about-title" class="section-title">ABOUT</h2>
-        </header>
-        <div class="grid grid-2">
-          <article class="card">
-            <h3 style="font-family: var(--font-sans); font-weight: 600; font-size: 16px; margin-bottom: 16px;">Background</h3>
-            <p style="color: var(--fg-muted); line-height: 1.7;">
-              Cert III in Information Technology · Hardware Repair specialist · Based in Perth, Western Australia.
-              Transitioned from hardware repair to local-first AI engineering. Focus on offline-capable tooling 
-              that respects user sovereignty — no cloud dependencies, no telemetry, no compromise.
-            </p>
-          </article>
-          <article class="card">
-            <h3 style="font-family: var(--font-sans); font-weight: 600; font-size: 16px; margin-bottom: 16px;">Philosophy</h3>
-            <ul style="color: var(--fg-muted); line-height: 1.8; padding-left: 20px;">
-              <li><strong>Local-first always</strong> — Zero cloud dependencies</li>
-              <li><strong>Dogfood everything</strong> — Use each tool to build the next</li>
-              <li><strong>Reuse aggressively</strong> — Shared infra = compound leverage</li>
-              <li><strong>Document as you go</strong> — Obsidian vault = living docs</li>
-              <li><strong>No timeframes</strong> — Work until done, ship when ready</li>
-            </ul>
-          </article>
+    <!-- projects -->
+    <section class="block" id="projects">
+      <div class="wrap">
+        <div class="eyebrow">// projects</div>
+        <h2>Shipped on GitHub.</h2>
+        <div class="grid" id="repo-grid"></div>
+        <p class="note" id="repo-note">Live from the GitHub API · archived and private repos hidden.</p>
+      </div>
+    </section>
+
+    <!-- models -->
+    <section class="block" id="models">
+      <div class="wrap">
+        <div class="eyebrow">// ollama list</div>
+        <h2>Model fleet.</h2>
+        <div class="scroll-x"><table class="table">
+          <thead><tr><th>Model</th><th>Quant</th><th>Size</th><th>Use</th><th>Device</th></tr></thead>
+          <tbody>
+            <tr><td>qwen2.5-coder:1.5b</td><td>Q4_K_M</td><td>1.1 GB</td><td>Code gen, eval judge</td><td class="st">Surface Pro 9</td></tr>
+            <tr><td>qwen2.5:3b</td><td>Q4_K_M</td><td>2.0 GB</td><td>Reasoning, prompt eval</td><td class="st">Surface Pro 9</td></tr>
+            <tr><td>llama3.2-3b</td><td>Q4_K_M</td><td>2.0 GB</td><td>Instruction following</td><td class="st">Surface Pro 9</td></tr>
+            <tr><td>dolphin-phi</td><td>Q4_K_M</td><td>1.8 GB</td><td>Security work</td><td class="st">Surface Pro 9</td></tr>
+            <tr><td>qwen2.5-coder:7b</td><td>Q4_K_M</td><td>4.4 GB</td><td>Heavy code tasks</td><td class="st plan">Desktop · planned</td></tr>
+            <tr><td>llama3.1-8b</td><td>Q4_K_M</td><td>4.7 GB</td><td>Long context, RAG</td><td class="st plan">Desktop · planned</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">All models run locally through Ollama.</p>
+      </div>
+    </section>
+
+    <!-- stack -->
+    <section class="block" id="stack">
+      <div class="wrap">
+        <div class="eyebrow">// stack</div>
+        <h2>Tools of the trade.</h2>
+        <div class="stack-h">Languages</div>
+        <div class="stack"><span class="hot">Rust</span><span class="hot">TypeScript</span><span class="hot">Python</span><span>PowerShell</span><span>Bash</span></div>
+        <div class="stack-h">Frameworks &amp; inference</div>
+        <div class="stack"><span>Tauri 2</span><span>Vite</span><span>React</span><span>Next.js</span><span>Electron</span><span class="hot">Ollama</span><span>llama.cpp</span><span>candle</span><span>ONNX Runtime</span><span>tokenizers</span></div>
+        <div class="stack-h">Infra &amp; tooling</div>
+        <div class="stack"><span>GitHub Actions</span><span>Docker</span><span>Nix</span><span>WSL2</span><span>Termux</span><span>SQLite</span><span>libsql</span><span>PostgreSQL</span><span>Redis</span><span>Git</span><span>Obsidian</span><span>Neovim</span><span>VS Code</span><span>GH CLI</span></div>
+      </div>
+    </section>
+
+    <!-- about -->
+    <section class="block" id="about">
+      <div class="wrap about">
+        <div>
+          <div class="eyebrow">// about</div>
+          <h2>Fixing hardware by day. Building local AI the rest of the time.</h2>
+          <p>I'm <b>Kyle</b> — also <b>Earn</b> — an IT repair technician and indie developer in <b>Perth, Western Australia</b>. I hold a Certificate III in IT and I'm heading into cyber security and AI study.</p>
+          <p>Everything I build runs on hardware I own: no cloud calls, no telemetry, and tools I use myself before anyone else does.</p>
+          <ul class="facts">
+            <li>Based in <b>Perth, WA</b></li>
+            <li>Qualification <b>Certificate III in IT</b></li>
+            <li>Day job <b>Hardware repair &amp; resale</b></li>
+            <li>Primary rig <b>Surface Pro 9 · WSL2</b></li>
+          </ul>
         </div>
-        <div class="grid grid-2" style="margin-top: 16px;">
-          <article class="card">
-            <h3 style="font-family: var(--font-sans); font-weight: 600; font-size: 16px; margin-bottom: 16px;">Current Focus</h3>
-            <p style="color: var(--fg-muted); line-height: 1.7;">
-              <strong>PromptPack Marketplace</strong> — Ed25519-signed prompt packs, local Ollama eval runner 
-              with TTFT/TPOT/cost/quality metrics, Tauri 2 desktop app, GitHub Pages registry index.
-            </p>
-          </article>
-          <article class="card">
-            <h3 style="font-family: var(--font-sans); font-weight: 600; font-size: 16px; margin-bottom: 16px;">Contact</h3>
-            <p style="color: var(--fg-muted); line-height: 1.8; font-family: var(--font-mono); font-size: 13px;">
-              GitHub: <a href="https://github.com/earnerbaymalay" target="_blank" rel="noopener" style="color: var(--accent);">@earnerbaymalay</a><br>
-              Instagram: <a href="https://instagram.com/v.erswun" target="_blank" rel="noopener" style="color: var(--accent);">@v.erswun</a><br>
-              Email: <a href="mailto:earnerbaymalay@proton.me" style="color: var(--accent);">earnerbaymalay@proton.me</a>
-            </p>
-          </article>
+        <figure class="portrait">
+          <div class="portrait-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span style="margin-left:10px">avatar.txt — rendered from profile picture</span></div>
+          <pre id="portrait" role="img" aria-label="ASCII art rendering of the earnerbaymalay profile picture: a hooded figure in a dark jacket with arms raised.">~-,.'',;;,``:;;::-+xo~,'
+;---,'.'`;-~:,:;;,:-~~+c=;'..
+~+=cc*+;,`''`'```,..,=*+-;~,;:-;:,``'           .......',```'..'`,``,,:;;`''...
+xaoxa%a%a##xoc*=+~-;,``,,`:,,,:++===+~'        ....''`,`''..':~=*xoc==+;,'''`,,`'.
+&amp;#88&amp;8@@@88@@@@@@@@@@8#%#%o*~;,:,,,::-~,    ..'```''``'''``,-~**c=c*+,''..'`:,``,;::`..                                     ..'..
+&amp;&amp;#&amp;&amp;&amp;8##%#8&amp;@8@@@8888&amp;##8&amp;&amp;8%=-++~+cxc+' ..:-;,,''',-;--`,,:;~+==;:;-~x%c=o*~;+~:`'''''....                           .`:;;,:cx=~-;
+#&amp;#a#%##%%aa#%o%%aooooxxx*==**xx==x=:;-=+.;~;::,',:*=-:,`,::,``-c=`:+co*+~~*;':~*-`-+:,-=*-+~-;;:;,'           .':++-:;::;:~*+;;,::;
+xxc=*=***~++~~~~~~~~=xaoxoao##8%x+*xc*+=*o*+-::~~+*;,:`'``,;,,''*x`'',+o~`..``'.-&amp;%##%aaaooxxoox*xoo-'        .'',-=c~+co*+-;-~-;-~+
+,,,,,,````''```''''`''`::;-;;,,:-~-*~co#&amp;%%ox,,`-#a=,`,'':;,=~;+=+xa;~&amp;@#=*888*-:-a#88@8888888&amp;%aaac-;`            ..~*==*c**c#o&amp;&amp;%o
+``,,,,,::::;;::--:::,::,:::;-~+~~-+xcx*xc===--,~=x#-':`:@;~=c*a++-.`#a:,c%%@@@@@8#%oxxccxo%aa#&amp;&amp;##aaao~`.      ......-c=~~~=*c*cx%##
+oxaaa&amp;%#&amp;&amp;88&amp;&amp;88888&amp;&amp;8@@8##%###&amp;8&amp;#o%%aco#*+#,**a#o:'.:@&amp;'+8ox~;~.:,``-;'~#&amp;%xc*+---;~-:;++---~=a@@%%aao+`.  ..'``,:-=+~**=~+**~-~~+
+#a%%a###%##&amp;&amp;#%%#&amp;#&amp;#&amp;a%a#%aoxx*c+*oaxaxa*=ac,+cxc+,'*@@8:-+;`-a-+-**o+;oac+~---;;;;;:::,:,::,``,-c8@#oxoo;`'``,:-+**xc*=cc~;:=-=%*,
+&amp;8##&amp;####%#%aaaaaaoa%#ooooaxx**+=c*cx*o=~+a&amp;::=~--~,:*@@@~c;.,+=+%ax+;+%x=~--~~++~--~-;::,::::,'''';*#&amp;%%%%c~&amp;,:-+*=cxaox=~:,-,-=~;;
+xoaxxxxxxccxc==+~-;-;;;:;:;;++=*xoxcxcc~=x%x`::``-+,;+~&amp;@&amp;x=c~-:`';*caac*=~~---~+~+++~+~~-;:-:::,''`;'#&amp;aox&amp;8c`-+*aac*~cco%%~&amp;a~*cxo
+:,,```''''`'`,,:;~~~**xxoaooxoaocaxx**=coa%+;-,`,;+:--~x@@x;-x@8&amp;x`+#%ac=*==++-~~~+~==+~~=~~~~~-:,`'~'+@#xc#o~,-aaaac=+-~:-a@&amp;##%%%#
+:;-~~~++~==**x*xoxcoxaxcc*xxxxcccooc===cxa%;;`,:,`,`':~=#~,~**=a%x##ao**c*xc*=*=*+*~+=~~--++~~++++;```,8o=o#-:`:@axccc%a##x`~o%%axoo
+xcxxaxxxcaxcxxcxxccxxccccccxcxcxxxc*=xxxxoc,:c@@a=-:;+=~#@x;.';&amp;**&amp;c*c*+++=**cc*+=**===++~;-;--~*c*~:''*@%a&amp;&amp;,`~@ax;;++~~+x-c,;axoxx
+&amp;&amp;&amp;&amp;&amp;####8######&amp;%&amp;%%aaaaoxx*cxoxccx*xooa&amp;~-*%@@&amp;&amp;&amp;&amp;o*+=%@@~,;`.#%xc==**==*cc==++=*cc*=+++-~~:. .:+=+;.-@&amp;%#@;-@@a+xaoc~;c*+~#~:%%a=
+&amp;&amp;##&amp;8&amp;@&amp;#######&amp;oxox=*=~=***xcccccxxxxoxa;=cxa&amp;#%%aooxcc@&amp;:-;*~#accxxccc**~++==****cc*+=*-~~;'   .:--,'&amp;8&amp;#-`':@8x+-~xa=++-&amp;@=.=x=-
+#aaooaxxc*===+~-;:-;;+cc*xoocxxcccxcccxocx-++=*=xaoocc##*;`-o+x@#ao*cxccx*=*c*=c~;`',=*c*+*~~-,     ;--,'@#a,:;.o%oaoxox-,=&amp;8##*~*-+
+;:::,:,,:;;;;--==*coao%%oxxxoxccccc*xoocx*~~++~+coxxco#+-xo#-`:&amp;axc*ccc*=*==*+., .`+ -c==*+--;,     .;`~'=@8a88c-#*xoxa%%---~;:~*caa
+::;-;;---=*ccxxxoaxoxxxcxx*cooxc**cxoccoa+~c=cccxooao%%=xcx*a8,8aoxaooo*=+=cxa.:``;' ':.`;.'' ..     :,`;.co%+;;:8c*o**xx%aaaco**+~,
+*****=**cccxxccc**cc*coooa%ocoxxxcccxxoox~+==coaaxa%aoox..`x*;*#occxx*=***xcxxc**=*= `' .  '.  .     `~;''cx8++:+#%xx*xc*cxoxooxaaaa
+ooooxoxc***=====**coxa%oaao-'cooxo*=cxcoo-=*xx%%&amp;%ox++=o~,=%`.#&amp;cc*+==cxaa%xc=~~++*=:+=~c+*=c++;::::::+-:.x&amp;@--~o#aocxxccccxcxxx%coa
+,;-=coooooxoccxxoxoxooc*~:'';xaocccoxcocc-*xx&amp;#o*~;;:;~oa=~@,.#%ocooaxxoc*~,;~~-;---~~+++=~--~-~-;:;--;-,'+@@=::%#%oooxcoocc*cc*ccox
+    .`;=cxxocxoxxxc*=-,'  `;+xxcxcxx*xooc+=**c=~;::;;~*%c~~@:,&amp;#aooox**+--+~~-+**xcx%%&amp;%#8@@@@o==+~~~~=++`~@&amp;a'.',cxxoxcxxxxxcxxoxxo
+        .`;+*xc=~:'.     ':;=axcoccxcoax+=**~~;:--+xa#8@~==x. *#xxxx*ccxccxoxoooccxa#8@#cxac*cc+==+=+-;;:,*#%=    +xoxccxxcxxococxoo
+            .`'          ,;-+oxcxcccxoo*~+*xx*=c%%%#%%%8~*cax;@&amp;%%##8&amp;#ocxocc=*=coa+...''``...'''''%occ*~-x#%*    .:=cxxcxccccxcccxa
+                      ...;-;+=axxxcxxx=*=*cxc=x%oaaooaa%+aa~%c@&amp;##8@#ac*ooaxoxxo&amp;8@~ ..`,,,'..... .&amp;%xc*++x#%c      .,+*xcxooooxxoxo
+                    .....-;+=*xccoooox*c=+cccxaa%xccx%ao=;,,:&amp;&amp;#c.``-+==%&amp;%aoxao=xac~=*:``,;-;:++~-...'@&amp;%+',:         `~**ccxoxoo%a
+                   ... .`;;+**=*coxxao==+=ccooaoxxca%ccx%-;-:##&amp;*`,;~==*oxxx%%%a*xox+co;``,~+--cc*+   .@@&amp;~.`,.          ',;-~~~~+==
+                  .'.  .::-+c*=+*aaoac~+=+coacccxoxox+-+cooaoxcc+-~=,'''    c**=`:;-:-~'...```'xxc*,`'`@&amp;&amp;acx*.
+                  .'.  .:;-+*c=+*a%ao+~***cxoaocxxox*+=cc+=c*xcc*++*;,::'...xcc=:-~-;-~`..'``''*=+~,`''@%aaaox.
+                   '....;;~===c=*c%#*;-xcxccxcxxxx*ooo%#a::,:=++=xxox*cxcxox~~~~;-++~=*` ..        c=~-@xx***=.                    .
+                   ....'-;~c=+coc*aa;~*aoxocccc***cccco#x==:;ox~~aaaoox%++==~~++-~~~~+*`..'    .   *~;;8oox*+`                  ...'
+                    .''';-+c+~oaoxx~;cx%x*xoxxccc*xcc*cxax=o+-:o%@8#&amp;a#@,,,:++~++==+-~=,'`,    -*=+&amp;oc*#aocc-.                ...'''
+                     .'`-+*+~-caoo*--o%ooxcxxcxxxxxxxxxxcxx=cc+'%@#xoao#-~~+**=****=-~+;,::....~+~-ax+=aa*;-+.               .'''...
+                      .`-++;--cao+~~+oooccxcc=cooxcxxoxoo##%x=&amp;-,@#oooxo%###%%%%#8#%oa%%%%%oxo%--~~~+~oaox~;`               ..'..;+a
+                 .`,,. `~+-+=*xc=--cooxxxcxxcxxxoaxc*xxaaooo=x+c,+#oxoxoa%oaoaooooaoaoooa%aoa%%==+++~o%axxo=               .''';*a#&amp;
+               ',::::,`;~+~c%x==+*oo%xccxocoxxcccx*cxoaxx*cx==a=;-#%acxoaccoaxcxccccoxoxxoxxo%=~--+=+8%%oxx+           .....',+x%&amp;8=
+               ,;:::,,`~+=*x%o=*c%ooxxxccccxxccccxxxoooo=*co==c--~,@axccxccxxccxooxxooxccac**cc====++@%o=~*,        '-*xox*~++*%&amp;#o:
+               .,:::,,'+c=*cxx*=coxccxcxccc*cxoacoxcxx***cco**o+~-.xaaxxcxccxxcxxoxacxoaoxa%a##ooo*~##&amp;%o+-       .;==+~~=ax*+=o&amp;oo~
+..               '`,``'=**oac*c+*oxccxcxoccoxxxxa*xax*=***xaxx&amp;@a8;=%axcxo=oxooxxcooxxxxaooxa%x*=+-a&amp;***~-,   .'`:-~*=~~=*c-=%-+#%oo
+`'.                    +*oax=*c=coxcoxxxxxcxcoccxxac*xxxxxo%%#c+~a;~aaoxxxcxccxcxccxocxxxxooxc*+~+-8o';+;;:`;*xxoc==+~+~++~;~#a++~;+
+---:,,``,`''''```'.    ~xooxxxxxoxcccxaooxoocoxccc*c*xcoooo%&amp;;==-#:~8%aooxxxxxcxxccxcxxxoaooxxc*c+c&amp;&amp;&amp;~,-;,:xooaooc==o&amp;#x*=~-x#ac*o%
+xc+;~+=*xxxxooooxxcc+` *oooooxxxoxxxxxxxxcoxxooxcox%aaxo%aa#o*c=~~+%#ooxoxxxxxcxxcoxcxxxxcx**~+~~:+####&amp;c::-xooaaooxcxoa&amp;#ooxa%aaccx
+*++*~~~~~=x%##a%%#%ao=-=%aaoxcxxooxcccc*ocxxoxxcxxoaxxoo%ao=c~~~-+@8%%oxxxcxoxxxcoxxcc*+=*=-+=+==c#ooxa%8@#*~%ccc*aaax*caooaaoxxxxc*
+oxox*c++*==--+*caaaa#%x~-x%%xoacxoxaoooooa%aocco#aa%aoac~:-=*c+*:`##o#aoa%xx*xoocxcccxxcxcaxo%oa#%acxoax#=+#;~*occ*coox=xooaoxxxxax*
+aoocxoc*=+=*c~;;~*xoo%&amp;o-;caccoocoooooaaoaoaoaacxxx=+;;+=oooo#oc='*`:c;=##axccaxooooxaaoaoooxca&amp;oaaxoxxo#+:`%+:cox***xo**aoxcxxccxo*
+xcc*oaaoxc==ccc=+=ooxx%ax:~#xcoxx%axooooxooooo*--+-+xoax%%ao##&amp;aaa=x%c`+`##aooxcoxxxooxcxcc==c#8##&amp;&amp;axxa&amp;o;88=++c*cc==cx=oaxoxxxxoao
+cxaxoaxxoxx*~+=coacxxcxo%=;aaaoxx=**c*c*=+~;:-=ca%#aa%oooa%aaaoaao%xaco+-,+%oaoaaooaaaoooxo#%@@&amp;aao8@&amp;##8&amp;x~*~+-~oxax*oo*=xa%ooocxxo
+xxxcxxxxoxaxx*~~cx*xocxaoo-=oooox+------+-~ca##a%aaxooaaox*++*cccoa##a*occ=,+%o%oaaa%#&amp;&amp;@8#%a=`''c-x,xc=x%#;%;-+:~ox=+cxc==%oaxoxoao
+xxxxxxxcxxoaaooooc=cxooxa%=+xoaao%%a*+==*x%oxo#acxoxc**+==*oaaaa%%a=-;~@##axc~=-:;-~-~:;;;,~=,`;;`'cx+&amp;&amp;-*=+~a-c+,xao*+=cc*xa%axxooo
+xooooxoocccxxooooooocxooxox+*aa%xca&amp;%aa##aaxxxc**==c**axx%%a%a**ccc .''x%xoxoaaoaaxoc+==c%*+~-;~~~+8@'*+`&amp;c;,##c@';c#a*~~c**c#aoxoox
+xcxaxxxacoccccaoooocoxoxxxa==coxxc+ca##%axaaocxooaoooa%%%&amp;ac==*caa8#x8*~#aoxoxoo*xxo==+~+*co#oao%*ac@==@oxa~:-@c#a;;caa*-cxc=caxcaxa
+xcccoxcxcxcccoc%ooxcx*cxcoax=*aoa%c~+*x#ooaoao#%aoaaa#&amp;%c+~=ccxxc%%*=+&amp;*aoaoocoxxc*c*co%xc~%aa+ca*-,~+=*o~#c:,@;o@'+;%a*+xx*cco%%ccx
+c*cxxccx*ccc*xxx*ccc*xooca#o*~c&amp;%o%ox=--*coooaoa%%%c+---=*x*oooa%#*;c:8%ooxxxoaoxaa%oxx=*+--+c+~-+*-'`,;;,%c;`@,8x~x-~o=*occ**ooooao
+xxoccxxxcxacxxxooxxxoaoocco%o++caooo#%ac+~~~+++-;;~+**%aaoao%axa%%,%8`@aoxcxxxooxxaxa%a%cc**===ao=#ao-:`'.#o:`&amp;,8oa-c-~~cax*=cxox%ox
+*cxooxxx**ccc*cxaoaxcxoxo*xa#a~*oaoxax%%%%%aaxxaa#%ax%ooooaooxoa%:x#%'@%ooocox%aaoao%axa#&amp;&amp;&amp;&amp;########&amp;8@o,&amp;a-'@;&amp;a8-%xc=ccaxo=*#x%ox
+oxxcxxxc*=ccxxcxxxoaoo%o%oooa%c-c%a%%xaaaaoaaa%o%aaaxxxoaaxooa#&amp;+;8%#`xoxaooocooccaocaooooaaaa%%oxa%ao8@@=#%~:@~a&amp;@,axxc*xaxx*+ox%#a
+xaoaaoxxaxccc*=ccxxcxc%xxoxaco%o+xoaaoxcoaxoooxaxoccooooxoxxxaa=,%oo#;-&amp;a#oxxxxaocooxxxxaaooooooxoxxo%#@*;@8=#=;x8@:a==*xxc%*~*oo#a%
+oxc*cxxoxxccoxxccxxxcxcoa%xxoxoox=~o%axoxooaoaoaooccaxooxx%xa%a`o&amp;oo%%`o#%x*axxxooaoooxxocxxxxoxaoaaao%o;+@#x@`:oa@;o**=c%xc=~*x+*#%
+aooxx*xxcxcxxo*c*xcxccxcaoxocoaaax~;x%%a%oxaoaaaa#%%%oooooxa%x:coa8aa%=`8a%xoaoocooo%#axoxoaaooaxooaaxa*;&amp;8%@*,,ca#=c=+*o%@o=~ax~-%@
+oaaccocc*xcc*ccxx*ccxxxcx%oxcxxaa#%*;*aa#88%a##&amp;aaaaooaaoa#%%:x8#%#o##%:c%oaoxo%o%x=*caoxooooaox%xaao#c+;@8&amp;a*-,+%a*a+*=o#ox=*cc*-x8
+cc*cxccxcxxxc*cccccccccco%a#oooooao%o*++*cao=**c*o%aaaa#%%%&amp;:=%%axcxx##a'aa%aa%%ac*xxooo%#oaa%%##aaaa8&amp;~*%a@;*=;-x#~a==*o#%*c=oc++*o
+%ocxx=*xoxc*=ccc**cxc*xxcxcaocxaxa%aax**=~~+o+=*cxcoaoocaa%-=#oooxoxxaoa=,%oxoo=ccooxxxa%###caooa#88&amp;@@-a#8%x%*;;c#~o*=*oa&amp;c*ooc==*o
+caxccxc*xcccccxxcc*cco**ccaaoocooxoa##x++=x*&amp;-=c**=ooxxxaa~+&amp;%%a%aoaooo##+;&amp;#%ac*xx%%%%%axxxx*===c**;`,=%%#-&amp;%=~;+#~a**xoxccccocc*cc
+aoaoo%ccx*=cc***cccc*cccc=xaaxxxaaxxa%ao*+=o@~+*c=*~*a*cxc~xaoxxxxxxcxoo%a;coxxooaao%#o*xc~~xc==+cc~;:a&amp;#oa%@&amp;c~;-8+ocxcaocxxocxxxc%
+a%a&amp;aoaoxxxccx*c*c*c**cc===ooxooaoxo%a8&amp;#x=+@~*cxxc--cx=*+~***xcc***xccxxca,x**xc**~;~+~=c++*=====~;*@@&amp;%xa###o=~:8~cxxcxocccxc*coao</pre>
+        </figure>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+    <!-- contact -->
+    <section id="contact">
+      <div class="wrap contact">
+        <div><div class="eyebrow">// contact</div><h2>Let's build something that runs <i>offline.</i></h2></div>
+        <div class="rows">
+          <a class="row" href="https://github.com/earnerbaymalay" target="_blank" rel="noopener"><span>GitHub</span><span>@earnerbaymalay ↗</span></a>
+          <a class="row" href="https://instagram.com/v.erswun" target="_blank" rel="noopener"><span>Instagram</span><span>@v.erswun ↗</span></a>
+          <a class="row hl" href="mailto:earnerbaymalay@proton.me"><span>Email</span><span>earnerbaymalay@proton.me</span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer role="contentinfo">
-    <div class="container">
-      <p>Built with <span style="color: var(--accent);">Nocta</span> aesthetic · Fonts: Geist / Geist Mono · 
-      Accent: <code style="color: var(--accent);">#d4a843</code> · Dark-only, always</p>
-      <p style="margin-top: 8px; font-size: 11px;">
-        Deployed via GitHub Pages from <a href="https://github.com/earnerbaymalay/earnerbaymalay" target="_blank" rel="noopener">earnerbaymalay/earnerbaymalay</a> · 
-        Auto-loads on profile via <code>README.md</code>
-      </p>
-    </div>
-  </footer>
+  <footer><div class="wrap"><span>© <span id="yr">2026</span> earnerbaymalay · Perth, WA</span><span>no cloud · no telemetry · no compromise</span></div></footer>
 
   <script>
-    // Fetch live GitHub stats
-    async function fetchStats() {
-      try {
-        const [userRes, reposRes] = await Promise.all([
-          fetch('https://api.github.com/users/earnerbaymalay'),
-          fetch('https://api.github.com/users/earnerbaymalay/repos?per_page=100&sort=updated')
-        ]);
-        const user = await userRes.json();
-        const repos = await reposRes.json();
-        
-        document.getElementById('stat-repos').textContent = user.public_repos || '—';
-        document.getElementById('stat-followers').textContent = user.followers || '—';
-        
-        const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-        document.getElementById('stat-stars').textContent = totalStars || '—';
-        
-        // Commits in last year (approximate from pushed repos)
-        const oneYearAgo = new Date(Date.now() - 365*24*60*60*1000);
-        const activeRepos = repos.filter(r => new Date(r.pushed_at) > oneYearAgo).length;
-        document.getElementById('stat-commits').textContent = activeRepos + ' active';
-      } catch (e) {
-        console.warn('Failed to fetch live stats:', e);
-      }
+  (function () {
+    var USER = 'earnerbaymalay';
+    /* fallback list (public, non-archived) — replaced by live API data when reachable */
+    var FALLBACK = ['palexusOS','palexus-brain','promptpack-marketplace','promptpack-index','hwcert','hwcert-verifier','cyph3rchat','shadow-check','meshtouch','sherlock-suite','llm-skill-library','standards'];
+    var repos = FALLBACK.map(function (n) { return { name: n, description: '', language: '', stars: 0, url: 'https://github.com/' + USER + '/' + n }; });
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+    function renderRepos() {
+      var g = document.getElementById('repo-grid');
+      g.innerHTML = repos.map(function (r) {
+        return '<a class="repo" href="' + esc(r.url) + '" target="_blank" rel="noopener"><h4>' + esc(r.name) + '<span>↗</span></h4>' +
+          (r.description ? '<p>' + esc(r.description) + '</p>' : '<p class="dim"></p>') +
+          '<div class="meta">' + (r.language ? '<span><i>●</i> ' + esc(r.language) + '</span>' : '') + (r.stars ? '<span>★ ' + r.stars + '</span>' : '') + '</div></a>';
+      }).join('');
     }
-    
-    // Initialize
-    document.addEventListener('DOMContentLoaded', fetchStats);
+    renderRepos();
+
+    /* live GitHub data: replaces the static figures when the API answers */
+    fetch('https://api.github.com/users/' + USER + '/repos?per_page=100&sort=pushed')
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (all) {
+        var pub = all.filter(function (r) { return !r.fork; });
+        var live = pub.filter(function (r) { return !r.archived && r.name !== USER && r.name !== USER + '.github.io'; });
+        document.getElementById('s-repos').textContent = pub.length;
+        document.getElementById('s-repos-n').textContent = live.length + ' active · ' + (pub.length - pub.filter(function (r) { return !r.archived; }).length) + ' archived';
+        if (live.length) {
+          repos = live.slice(0, 12).map(function (r) { return { name: r.name, description: r.description || '', language: r.language || '', stars: r.stargazers_count, url: r.html_url }; });
+          renderRepos();
+        }
+      }).catch(function () { /* keep static fallback */ });
+
+    /* clock */
+    var clk = document.querySelector('#clock b');
+    function tick() { clk.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Australia/Perth', hour12: false }); }
+    tick(); setInterval(tick, 1000);
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    /* typing line */
+    var words = ['offline', 'on-device', 'local-first', 'zero-telemetry'], wi = 0, ci = words[0].length, del = true, typed = document.getElementById('typed');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      (function loop() {
+        var w = words[wi];
+        if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words.length; } }
+        else { ci++; if (ci >= words[wi].length) { del = true; setTimeout(loop, 1600); typed.textContent = words[wi]; return; } }
+        typed.textContent = words[wi].slice(0, Math.max(ci, 0));
+        setTimeout(loop, del ? 45 : 85);
+      })();
+    }
+
+    /* marquee */
+    var phrases = ['local-first always', 'zero telemetry', 'dogfood everything', 'reuse aggressively', 'document as you go', 'ship when ready'];
+    var line = phrases.map(function (p) { return '<span>' + p + '</span><span class="s">✦</span>'; }).join('');
+    document.getElementById('mq').innerHTML = line + line + line + line;
+
+    /* interactive terminal */
+    var out = document.getElementById('out'), tin = document.getElementById('tin');
+    var art = document.getElementById('portrait').textContent;
+    function line_(html, cls) { var d = document.createElement('pre'); if (cls) d.className = cls; d.innerHTML = html; out.appendChild(d); out.scrollTop = out.scrollHeight; }
+    function echo(c) { line_('<span class="ok">earn@palexus</span>:~$ <span class="cmd">' + esc(c) + '</span>'); }
+    var CMDS = {
+      help: function () { line_('commands: <span class="ok">whoami · projects · ollama ps · stack · contact · clear</span>'); },
+      whoami: function () {
+        line_(esc(art), 'art');
+        line_('earn — IT repair tech turned indie dev\nbase   : Perth, Western Australia\nfocus  : local-first AI tooling (Rust · Python)\nrule   : no cloud, no telemetry, no compromise');
+      },
+      projects: function () { line_(repos.map(function (r) { return '<span class="ok">→</span> ' + esc(r.name); }).join('\n') + '\n<span class="dim">scroll to #projects for links</span>'); },
+      'ollama ps': function () {
+        line_('NAME                  QUANT     SIZE     DEVICE\nqwen2.5-coder:1.5b    Q4_K_M    1.1 GB   Surface Pro 9\nqwen2.5:3b            Q4_K_M    2.0 GB   Surface Pro 9\nllama3.2-3b           Q4_K_M    2.0 GB   Surface Pro 9\ndolphin-phi           Q4_K_M    1.8 GB   Surface Pro 9\n<span class="dim">cloud: none</span>');
+      },
+      stack: function () { line_('<span class="ok">lang</span>  Rust · TypeScript · Python · PowerShell · Bash\n<span class="ok">app</span>   Tauri 2 · React · Vite · Electron\n<span class="ok">ai</span>    Ollama · llama.cpp · candle · ONNX Runtime\n<span class="ok">ops</span>   Docker · Nix · WSL2 · Termux · GitHub Actions'); },
+      contact: function () { line_('github    <a class="ok" href="https://github.com/earnerbaymalay" target="_blank" rel="noopener">@earnerbaymalay</a>\ninstagram <a class="ok" href="https://instagram.com/v.erswun" target="_blank" rel="noopener">@v.erswun</a>\nemail     <a class="ok" href="mailto:earnerbaymalay@proton.me">earnerbaymalay@proton.me</a>'); },
+      clear: function () { out.innerHTML = ''; }
+    };
+    function run(c) {
+      c = c.trim().toLowerCase(); if (!c) return;
+      if (c !== 'clear') echo(c);
+      (CMDS[c] || function () { line_('zsh: command not found: ' + esc(c) + " — try <span class=\"ok\">help</span>"); })();
+    }
+    line_('<span class="ok">[ ok ]</span> mounting /dev/brain — palexus-brain');
+    line_('<span class="ok">[ ok ]</span> ollama: 4 models available · cloud: none');
+    line_("<span class=\"dim\">type 'help' to list commands</span>");
+    document.getElementById('tform').addEventListener('submit', function (e) { e.preventDefault(); run(tin.value); tin.value = ''; });
+    document.getElementById('chips').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) run(b.dataset.c); });
+  })();
   </script>
 </body>
 </html>
