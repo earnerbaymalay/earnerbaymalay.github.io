@@ -1,0 +1,25 @@
+name: CI — Static Site Check
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify index.html required sections
+        run: |
+          test -s index.html
+          grep -q 'id="projects"' index.html
+          grep -q 'id="models"' index.html
+          grep -q 'id="hardware"' index.html
+          grep -q 'id="stack"' index.html
+          grep -q 'id="widgets"' index.html
+          grep -q 'id="styling"' index.html
